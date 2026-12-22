@@ -714,3 +714,8 @@ button { font-family: inherit; cursor: pointer; border: none; background: none; 
   .cta-actions { width: 100%; }
   .cta-actions .btn { flex: 1; justify-content: center; }
 }
+
+/* ---------- real colored image icons (footers + location cards) ---------- */
+.footer-contact .contact-item { margin-bottom: 16px; }
+.contact-item .ic img { width: 20px; height: 20px; }
+.footer-socials img { width: 19px; height: 19px; }
