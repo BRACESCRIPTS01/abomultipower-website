@@ -67,4 +67,39 @@
     );
     stats.forEach(function (s) { io.observe(s); });
   }
+
+  // ---------- SLEEK PACK ----------
+  // Scroll reveal with sibling stagger
+  var revealSel = ".section-head, .project-card, .service-card, .stat, .testimonial-card, .cta-band, .contact-info-card, .form-card, .float-card";
+  var revealEls = document.querySelectorAll(revealSel);
+  if (revealEls.length && "IntersectionObserver" in window) {
+    Array.prototype.forEach.call(revealEls, function (el) { el.classList.add("reveal"); });
+    var rio = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) {
+        if (!en.isIntersecting) return;
+        var sibs = Array.prototype.filter.call(en.target.parentNode.children, function (c) {
+          return c.classList && c.classList.contains("reveal");
+        });
+        var idx = sibs.indexOf(en.target);
+        en.target.style.transitionDelay = Math.min(idx, 5) * 70 + "ms";
+        en.target.classList.add("in");
+        rio.unobserve(en.target);
+      });
+    }, { threshold: 0.12, rootMargin: "0px 0px -36px 0px" });
+    Array.prototype.forEach.call(revealEls, function (el) { rio.observe(el); });
+  }
+
+  // 3D card tilt (pointer devices only)
+  if (window.matchMedia("(hover: hover) and (pointer: fine)").matches) {
+    Array.prototype.forEach.call(document.querySelectorAll(".project-card, .service-card, .testimonial-card"), function (card) {
+      card.classList.add("tilt");
+      card.addEventListener("pointermove", function (e) {
+        var r = card.getBoundingClientRect();
+        var px = (e.clientX - r.left) / r.width - 0.5;
+        var py = (e.clientY - r.top) / r.height - 0.5;
+        card.style.transform = "perspective(750px) rotateX(" + (-py * 5).toFixed(2) + "deg) rotateY(" + (px * 5).toFixed(2) + "deg) translateY(-4px)";
+      });
+      card.addEventListener("pointerleave", function () { card.style.transform = ""; });
+    });
+  }
 })();
