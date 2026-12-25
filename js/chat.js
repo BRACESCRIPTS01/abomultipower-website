@@ -54,7 +54,14 @@
     ".amp-form button:hover{transform:scale(1.06)}.amp-form button:active{transform:scale(.95)}",
     ".amp-form button svg{width:20px;height:20px;color:#0B2545}",
     "@media(max-width:480px){.amp-panel{right:12px;left:12px;width:auto;bottom:160px;height:72vh;border-radius:18px}.amp-fab{right:16px}}"
-  ].join("");
+  ,
+    ".amp-fab-label{position:fixed;right:92px;bottom:106px;z-index:95;background:#fff;color:#0B2545;font-size:13px;font-weight:800;padding:9px 15px;border-radius:100px;box-shadow:0 8px 24px rgba(11,37,69,.28);cursor:pointer;border:1.5px solid #FFC220;transition:opacity .25s ease,transform .25s ease;letter-spacing:.2px;white-space:nowrap;font-family:inherit}",
+    ".amp-fab-label::after{content:'';position:absolute;right:-6px;bottom:50%;transform:translateY(50%) rotate(45deg);width:11px;height:11px;background:#fff;border-right:1.5px solid #FFC220;border-bottom:1.5px solid #FFC220;border-radius:2px}",
+    ".amp-fab-label.hide{opacity:0;transform:translateX(10px);pointer-events:none}",
+    ".amp-hello{position:fixed;right:22px;bottom:164px;z-index:94;max-width:255px;background:#fff;color:#12263F;text-align:left;font-size:13.5px;line-height:1.45;font-weight:600;padding:13px 34px 13px 16px;border-radius:16px;border-bottom-right-radius:4px;box-shadow:0 16px 40px rgba(11,37,69,.3);cursor:pointer;border:none;font-family:inherit;opacity:0;transform:translateY(10px) scale(.96);pointer-events:none;transition:all .3s cubic-bezier(.22,1,.36,1)}",
+    ".amp-hello.show{opacity:1;transform:none;pointer-events:auto}",
+    ".amp-hello .amp-hello-x{position:absolute;top:7px;right:10px;font-size:16px;color:#8496AC;line-height:1}",
+    "@media(max-width:480px){.amp-fab-label{right:86px;bottom:102px;font-size:12px;padding:8px 12px}.amp-hello{right:12px;bottom:158px;max-width:225px}}"].join("");
   var style = document.createElement("style");
   style.textContent = css;
   document.head.appendChild(style);
@@ -79,6 +86,20 @@
     '<form class="amp-form"><input type="text" placeholder="Type a message…" autocomplete="off" /><button type="submit" aria-label="Send"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 2 11 13M22 2l-7 20-4-9-9-4 20-7z"/></svg></button></form>';
   document.body.appendChild(panel);
 
+  // Awareness label + intro greeting bubble
+  var fabLabel = document.createElement("button");
+  fabLabel.type = "button";
+  fabLabel.className = "amp-fab-label";
+  fabLabel.textContent = "Ask our AI \u2728";
+  document.body.appendChild(fabLabel);
+
+  var hello = document.createElement("button");
+  hello.type = "button";
+  hello.className = "amp-hello";
+  hello.innerHTML = "\ud83d\udc4b Hi! Ask our AI anything about solar <span class=\"amp-hello-x\">\u00d7</span>";
+  document.body.appendChild(hello);
+  var helloSeen = false;
+
   var msgs = panel.querySelector(".amp-msgs");
   var chips = panel.querySelector(".amp-chips");
   var form = panel.querySelector(".amp-form");
@@ -89,6 +110,8 @@
   function toggle(open) {
     panel.classList.toggle("open", open);
     fab.classList.toggle("open", open);
+    if (open) { fabLabel.classList.add("hide"); hello.classList.remove("show"); helloSeen = true; }
+    else { fabLabel.classList.remove("hide"); }
     if (open && !started) {
       started = true;
       botSay(GREETING, GREET_CHIPS);
@@ -96,6 +119,15 @@
     }
   }
   fab.addEventListener("click", function () { toggle(!panel.classList.contains("open")); });
+  fabLabel.addEventListener("click", function () { toggle(true); });
+  hello.addEventListener("click", function (e) {
+    if (e.target.classList.contains("amp-hello-x")) { hello.classList.remove("show"); helloSeen = true; return; }
+    toggle(true);
+  });
+  setTimeout(function () {
+    if (!helloSeen && !panel.classList.contains("open")) hello.classList.add("show");
+  }, 2500);
+  setTimeout(function () { hello.classList.remove("show"); }, 11000);
   panel.querySelector(".amp-close").addEventListener("click", function () { toggle(false); });
 
   function addMsg(text, who) {
