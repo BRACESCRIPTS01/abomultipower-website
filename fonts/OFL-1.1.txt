@@ -1,0 +1,13 @@
+Plus Jakarta Sans — SIL Open Font License 1.1
+Copyright 2020 The Plus Jakarta Sans Project Authors
+(https://github.com/tokotype/PlusJakartaSans)
+
+This Font Software is licensed under the SIL Open Font License,
+Version 1.1. The license is available with a FAQ at:
+https://openfontlicense.org
+
+Use, study, modification and redistribution are permitted, subject to
+the license terms: the font (and derivatives) may not be sold by
+itself; fonts must be redistributed with this license; reserved font
+names apply ("Plus Jakarta Sans") if modified versions are
+redistributed. The software is provided "as is", without warranty.

@@ -31,6 +31,7 @@
 /* ---------- Reset ---------- */
 *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 html { scroll-behavior: smooth; }
+section[id] { scroll-margin-top: calc(var(--header-h) + 12px); }
 body {
   font-family: var(--font);
   color: var(--ink);
@@ -58,7 +59,7 @@ button { font-family: inherit; cursor: pointer; border: none; background: none; 
   font-weight: 800;
   letter-spacing: 0.14em;
   text-transform: uppercase;
-  color: var(--blue);
+  color: #085FA8;
   background: rgba(12, 124, 219, 0.1);
   padding: 6px 14px;
   border-radius: 100px;
@@ -96,8 +97,8 @@ button { font-family: inherit; cursor: pointer; border: none; background: none; 
   box-shadow: 0 8px 24px rgba(255, 194, 32, 0.35);
 }
 .btn-primary:hover { background: var(--solar-deep); box-shadow: 0 12px 30px rgba(255, 194, 32, 0.45); }
-.btn-blue { background: var(--blue); color: var(--white); box-shadow: 0 8px 24px rgba(12, 124, 219, 0.3); }
-.btn-blue:hover { background: #0A6CBE; }
+.btn-blue { background: #0A6CBE; color: var(--white); box-shadow: 0 8px 24px rgba(12, 124, 219, 0.3); }
+.btn-blue:hover { background: #085AA0; }
 .btn-outline {
   border: 2px solid rgba(255, 255, 255, 0.55);
   color: var(--white);
@@ -165,6 +166,7 @@ button { font-family: inherit; cursor: pointer; border: none; background: none; 
   padding: 6px 0;
   transition: color 0.2s ease;
 }
+.nav-links .nav-mobile-cta { display: none; }
 .nav-links a::after {
   content: "";
   position: absolute;
@@ -174,7 +176,7 @@ button { font-family: inherit; cursor: pointer; border: none; background: none; 
   border-radius: 2px;
   transition: width 0.25s ease;
 }
-.nav-links a:hover, .nav-links a.active { color: var(--blue); }
+.nav-links a:hover, .nav-links a.active { color: #0A6CBE; }
 .nav-links a:hover::after, .nav-links a.active::after { width: 100%; }
 .nav-cta { display: flex; align-items: center; gap: 12px; }
 .nav-cta .btn { padding: 11px 22px; font-size: 0.92rem; }
@@ -321,7 +323,7 @@ button { font-family: inherit; cursor: pointer; border: none; background: none; 
 .service-link {
   font-weight: 700;
   font-size: 0.9rem;
-  color: var(--blue);
+  color: #0A6CBE;
   display: inline-flex;
   align-items: center;
   gap: 6px;
@@ -414,7 +416,7 @@ button { font-family: inherit; cursor: pointer; border: none; background: none; 
 .spec-pill {
   font-size: 0.78rem;
   font-weight: 700;
-  color: var(--blue);
+  color: #085FA8;
   background: rgba(12, 124, 219, 0.09);
   padding: 5px 11px;
   border-radius: 100px;
@@ -579,6 +581,15 @@ button { font-family: inherit; cursor: pointer; border: none; background: none; 
 }
 .form-group textarea { min-height: 130px; resize: vertical; }
 .form-note { font-size: 0.82rem; color: var(--muted); margin-top: 12px; }
+.form-status {
+  font-size: 0.9rem;
+  font-weight: 600;
+  padding: 11px 14px;
+  border-radius: 10px;
+  margin-bottom: 14px;
+}
+.form-status--error { background: #FEF2F2; color: #991B1B; border: 1px solid #FECACA; }
+.form-status--ok { background: #ECFDF5; color: #065F46; border: 1px solid #A7F3D0; }
 
 /* ---------- Footer ---------- */
 .site-footer { background: var(--navy); color: #9FB3CC; padding: 66px 0 0; font-size: 0.93rem; }
@@ -654,7 +665,7 @@ button { font-family: inherit; cursor: pointer; border: none; background: none; 
   align-items: center;
   gap: 8px;
   background: rgba(12, 124, 219, 0.09);
-  color: var(--blue);
+  color: #085FA8;
   font-size: 0.84rem;
   font-weight: 700;
   padding: 8px 15px;
@@ -695,6 +706,15 @@ button { font-family: inherit; cursor: pointer; border: none; background: none; 
   }
   .nav-links.open a { width: 100%; padding: 13px 4px; font-size: 1.02rem; border-bottom: 1px solid var(--line); }
   .nav-links.open a::after { display: none; }
+  .nav-links.open .nav-mobile-cta {
+    display: inline-flex;
+    justify-content: center;
+    width: 100%;
+    margin-top: 12px;
+    padding: 13px 20px;
+    border-bottom: none;
+    color: var(--navy-2);
+  }
   .grid-3, .grid-2 { grid-template-columns: 1fr; }
   .split { grid-template-columns: 1fr; gap: 44px; }
   .split-media .float-card { right: 12px; }
@@ -787,3 +807,38 @@ body { animation: pageFade .5s ease both; }
   .trust-track, .hero::before, .hero::after { animation: none; }
   body { animation: none; }
 }
+
+/* ---- honeypot (spam trap, hidden from humans) ---- */
+.hp-field { position: absolute; left: -9999px; height: 0; width: 0; overflow: hidden; opacity: 0; }
+
+/* ---- Externalized inline styles (strict CSP: style-src 'self') ---- */
+.section-cta-top { padding-top: 0; }
+.service-card--lg { padding: 38px 34px; }
+.service-card--lg p { font-size: 1.02rem; }
+.project-media--carousel { aspect-ratio: auto; }
+.project-media--carousel .project-tag { z-index: 2; }
+.project-carousel { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; -webkit-overflow-scrolling: touch; }
+.project-media .project-carousel-slide { flex: 0 0 100%; width: 100%; height: auto; scroll-snap-align: start; }
+.btn-wa-icon { width: 18px; height: 18px; vertical-align: -4px; margin-right: 7px; }
+.cta-actions--spaced { margin-top: 26px; }
+.btn-full { width: 100%; justify-content: center; }
+.form-call-link { color: #0A6CBE; font-weight: 700; }
+.form-call-icon { width: 15px; height: 15px; vertical-align: -2px; margin-right: 4px; display: inline-block; }
+.contact-item .ic--bare { background: none; border: none; padding: 0; }
+.contact-item .ic--pad5 { padding: 5px; }
+.contact-item .ic > svg.ic-svg-full,
+.footer-contact .contact-item .ic > svg.ic-svg-full { width: 100%; height: 100%; display: block; }
+.contact-item .ic > img.ic-img-full,
+.footer-contact .contact-item .ic > img.ic-img-full { width: 100%; height: 100%; object-fit: contain; display: block; }
+
+/* ---- Keyboard focus visibility (WCAG AA) ---- */
+:focus-visible { outline: 3px solid var(--blue); outline-offset: 2px; }
+.hero :focus-visible,
+.page-hero :focus-visible,
+.cta-band :focus-visible,
+.contact-info-card :focus-visible,
+.section-dark :focus-visible,
+.site-footer :focus-visible { outline-color: var(--solar); }
+.btn:focus-visible,
+.whatsapp-float:focus-visible { border-radius: 100px; }
+.hamburger:focus-visible { border-radius: 10px; }

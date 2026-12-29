@@ -5,11 +5,11 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>ABO Multi Power Technologies | Solar Design, Installation & Power Station Solutions</title>
   <meta name="description" content="ABO Multi Power Technologies — design, procurement, sales, installation, maintenance, monitoring, training, consultancy and solar street lights. Benin City, Edo State, Nigeria." />
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet" />
-  <link rel="icon" type="image/png" href="images/favicon.png" />
-  <link rel="stylesheet" href="css/style.css?v=2" />
+  <link rel="preload" href="fonts/plus-jakarta-sans-var.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="stylesheet" href="css/fonts.css" />
+  <link rel="icon" href="images/favicon.ico" />
+  <link rel="stylesheet" href="css/style.css?v=3" />
+  <link rel="stylesheet" href="css/chat.css?v=1" />
 </head>
 <body>
 
@@ -17,7 +17,7 @@
   <header class="site-header" id="siteHeader">
     <div class="container nav">
       <a href="index.html" class="brand" aria-label="ABO Multi Power Technologies home">
-        <span class="brand-mark" aria-hidden="true"><img src="images/logo-owner.jpg" alt="" /></span>
+        <span class="brand-mark" aria-hidden="true"><img src="images/logo-owner.jpg" width="1257" height="1280" alt="" /></span>
         <span class="brand-text">
           <span class="brand-name">ABO <span class="accent">MULTI POWER</span></span>
           <span class="brand-tag">Technologies</span>
@@ -30,6 +30,7 @@
         <a href="services.html">Services</a>
         <a href="projects.html">Projects</a>
         <a href="contact.html">Contact</a>
+        <a href="contact.html" class="btn btn-primary nav-mobile-cta">Get a Free Quote</a>
       </nav>
 
       <div class="nav-cta">
@@ -78,7 +79,7 @@
   <div class="stats-bar">
     <div class="container">
       <div class="stats-grid">
-        <div class="stat"><div class="stat-number">8</div><div class="stat-label">Core Services</div></div>
+        <div class="stat"><div class="stat-number">9</div><div class="stat-label">Core Services</div></div>
         <div class="stat"><div class="stat-number">2</div><div class="stat-label">Office Locations</div></div>
         <div class="stat"><div class="stat-number">100<span class="unit">%</span></div><div class="stat-label">Tested Handover</div></div>
         <div class="stat"><div class="stat-number">24<span class="unit">/7</span></div><div class="stat-label">Monitoring Ready</div></div>
@@ -95,7 +96,7 @@
         <p class="section-sub">From first design to long-term maintenance — one team for every stage of your solar energy and power station project.</p>
       </div>
 
-      <div class="grid-4">
+      <div class="grid-3">
         <article class="service-card">
           <div class="service-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21h18M5 21V8l7-5 7 5v13M9 21v-6h6v6"/></svg></div>
           <h3>Design &amp; Engineering</h3>
@@ -166,7 +167,7 @@
   <section class="section section-alt">
     <div class="container split">
       <div class="split-media">
-        <img src="images/team-panel-inspection.jpg" alt="ABO Multi Power team inspecting solar panels on site" class="main-img" />
+        <img src="images/team-panel-inspection.jpg" width="486" height="1080" loading="lazy" decoding="async" alt="ABO Multi Power team inspecting solar panels on site" class="main-img" />
         <div class="float-card">Right-sized systems.<br />No guesswork.<span>Every job starts with a proper load assessment</span></div>
       </div>
       <div class="split-body">
@@ -221,7 +222,7 @@
         <article class="project-card">
           <div class="project-media">
             <span class="project-tag">Residential</span>
-            <img src="images/install-crown-rack.jpg" alt="Crown hybrid inverter and battery bank installation by ABO Multi Power" />
+            <img src="images/install-crown-rack.jpg" width="768" height="1024" loading="lazy" decoding="async" alt="Crown hybrid inverter and battery bank installation by ABO Multi Power" />
           </div>
           <div class="project-body">
             <h3>Home Hybrid Solar System</h3>
@@ -233,7 +234,7 @@
         <article class="project-card">
           <div class="project-media">
             <span class="project-tag">Rooftop</span>
-            <img src="images/rooftop-array.jpg" alt="Rooftop solar panel array installed by ABO Multi Power" />
+            <img src="images/rooftop-array.jpg" width="864" height="1152" loading="lazy" decoding="async" alt="Rooftop solar panel array installed by ABO Multi Power" />
           </div>
           <div class="project-body">
             <h3>Rooftop Solar Array</h3>
@@ -243,13 +244,13 @@
         </article>
 
         <article class="project-card">
-          <div class="project-media" style="aspect-ratio:auto">
-            <span class="project-tag" style="z-index:2">Products</span>
-            <div style="display:flex;overflow-x:auto;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch">
-              <img src="images/power-station-1.jpg" alt="Portable power station with AC outlet and display" />
-              <img src="images/power-station-2.jpg" alt="300Wh portable power station" />
-              <img src="images/power-station-3.jpg" alt="Compact tower-style power station with handle" />
-              <img src="images/power-station-4.jpg" alt="Portable power station with car socket" />
+          <div class="project-media project-media--carousel">
+            <span class="project-tag">Products</span>
+            <div class="project-carousel">
+              <img class="project-carousel-slide" src="images/power-station-1.jpg" width="872" height="1080" loading="lazy" decoding="async" alt="Portable power station with AC outlet and display" />
+              <img class="project-carousel-slide" src="images/power-station-2.jpg" width="872" height="1080" loading="lazy" decoding="async" alt="300Wh portable power station" />
+              <img class="project-carousel-slide" src="images/power-station-3.jpg" width="859" height="1063" loading="lazy" decoding="async" alt="Compact tower-style power station with handle" />
+              <img class="project-carousel-slide" src="images/power-station-4.jpg" width="872" height="1080" loading="lazy" decoding="async" alt="Portable power station with car socket" />
             </div>
           </div>
           <div class="project-body">
@@ -261,42 +262,14 @@
       </div>
       <div class="text-center mt-40">
         <a href="projects.html" class="btn btn-outline-dark">View All Projects
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6" style="flex:0 0 100%;width:100%;height:auto;scroll-snap-align:start;transform:none"  style="flex:0 0 100%;width:100%;height:auto;scroll-snap-align:start;transform:none"  style="flex:0 0 100%;width:100%;height:auto;scroll-snap-align:start;transform:none"  style="flex:0 0 100%;width:100%;height:auto;scroll-snap-align:start;transform:none" /></svg>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
         </a>
       </div>
     </div>
   </section>
 
-  <!-- ============ TESTIMONIALS ============ -->
-  <!-- NOTE: sample testimonials — replace with real client reviews when available -->
-  <section class="section">
-    <div class="container">
-      <div class="section-head center">
-        <span class="eyebrow">Client Voices</span>
-        <h2 class="section-title">What Our Clients Say</h2>
-      </div>
-      <div class="grid-3">
-        <div class="testimonial-card">
-          <div class="stars">★★★★★</div>
-          <blockquote>“Our system was sized properly and we haven't started the generator in months. Neat work and clear explanation at handover.”</blockquote>
-          <div class="testimonial-who"><span class="avatar">CE</span><div><strong>Chinedu E.</strong><span>Homeowner, Benin City</span></div></div>
-        </div>
-        <div class="testimonial-card">
-          <div class="stars">★★★★★</div>
-          <blockquote>“They audited our office load first instead of just selling panels. Diesel spend is down and the team responds when we call.”</blockquote>
-          <div class="testimonial-who"><span class="avatar">AO</span><div><strong>Adaeze O.</strong><span>Business Owner, Edo State</span></div></div>
-        </div>
-        <div class="testimonial-card">
-          <div class="stars">★★★★★</div>
-          <blockquote>“Another company installed our inverter badly. ABO fixed the cabling and protection and it has been stable ever since.”</blockquote>
-          <div class="testimonial-who"><span class="avatar">IU</span><div><strong>Ikhianos U.</strong><span>Facility Manager, Ogun State</span></div></div>
-        </div>
-      </div>
-    </div>
-  </section>
-
   <!-- ============ CTA BAND ============ -->
-  <section class="section" style="padding-top: 0;">
+  <section class="section">
     <div class="container">
       <div class="cta-band">
         <div>
@@ -307,7 +280,7 @@
           <a href="contact.html" class="btn btn-primary">Get a Free Quote
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
           </a>
-          <a href="https://wa.me/2348112723853" target="_blank" rel="noopener" class="btn btn-outline"><img src="images/green-whatsapp.png" alt="" style="width:18px;height:18px;vertical-align:-4px;margin-right:7px">WhatsApp 0811 272 3853</a>
+          <a href="https://wa.me/2348112723853" target="_blank" rel="noopener" class="btn btn-outline"><img src="images/green-whatsapp.png" width="96" height="96" loading="lazy" decoding="async" alt="" class="btn-wa-icon">WhatsApp 0811 272 3853</a>
         </div>
       </div>
     </div>
@@ -326,7 +299,7 @@
       <div class="footer-grid">
         <div>
           <a href="index.html" class="brand">
-            <span class="brand-mark" aria-hidden="true"><img src="images/logo-owner.jpg" alt="" /></span>
+            <span class="brand-mark" aria-hidden="true"><img src="images/logo-owner.jpg" width="1257" height="1280" loading="lazy" decoding="async" alt="" /></span>
             <span class="brand-text">
               <span class="brand-name">ABO <span class="accent">MULTI POWER</span></span>
               <span class="brand-tag">Technologies</span>
@@ -338,10 +311,10 @@
           </p>
           <div class="footer-socials">
             <a href="https://www.instagram.com/abomultipower/" target="_blank" rel="noopener" aria-label="Instagram">
-              <img src="images/instagram-logo.png" alt="Instagram" />
+              <img src="images/instagram-logo.png" width="96" height="96" loading="lazy" decoding="async" alt="Instagram" />
             </a>
             <a href="https://wa.me/2348112723853" target="_blank" rel="noopener" aria-label="WhatsApp">
-              <img src="images/green-whatsapp.png" alt="WhatsApp" />
+              <img src="images/green-whatsapp.png" width="96" height="96" loading="lazy" decoding="async" alt="WhatsApp" />
             </a>
           </div>
         </div>
@@ -373,49 +346,49 @@
           <h4>Contact</h4>
           <div class="footer-contact">
             <div class="contact-item">
-              <span class="ic"><svg viewBox="0 0 24 24" style="width:100%;height:100%;display:block"><path d="M12 3c-3.9 0-7 3.1-7 7 0 5.3 6.1 10.9 6.4 11.2a.9.9 0 0 0 1.2 0C12.9 20.9 19 15.3 19 10c0-3.9-3.1-7-7-7z" fill="#EA4335"/><circle cx="12" cy="10" r="2.7" fill="#fff"/></svg></span>
+              <span class="ic"><svg class="ic-svg-full" viewBox="0 0 24 24"><path d="M12 3c-3.9 0-7 3.1-7 7 0 5.3 6.1 10.9 6.4 11.2a.9.9 0 0 0 1.2 0C12.9 20.9 19 15.3 19 10c0-3.9-3.1-7-7-7z" fill="#EA4335"/><circle cx="12" cy="10" r="2.7" fill="#fff"/></svg></span>
               <div>
                 <strong>Head Office — Benin City</strong>
                 <span>45 Agwobasimwin Street, along Golf Course G.R.A., Benin City, Edo State</span>
               </div>
             </div>
             <div class="contact-item">
-              <span class="ic"><svg viewBox="0 0 24 24" style="width:100%;height:100%;display:block"><path d="M12 3c-3.9 0-7 3.1-7 7 0 5.3 6.1 10.9 6.4 11.2a.9.9 0 0 0 1.2 0C12.9 20.9 19 15.3 19 10c0-3.9-3.1-7-7-7z" fill="#EA4335"/><circle cx="12" cy="10" r="2.7" fill="#fff"/></svg></span>
+              <span class="ic"><svg class="ic-svg-full" viewBox="0 0 24 24"><path d="M12 3c-3.9 0-7 3.1-7 7 0 5.3 6.1 10.9 6.4 11.2a.9.9 0 0 0 1.2 0C12.9 20.9 19 15.3 19 10c0-3.9-3.1-7-7-7z" fill="#EA4335"/><circle cx="12" cy="10" r="2.7" fill="#fff"/></svg></span>
               <div>
                 <strong>Operations — Ogun State</strong>
                 <span>Flat F, City Code Estate, Gideon Village Bus Stop, Ibafo, Ogun State</span>
               </div>
             </div>
             <div class="contact-item">
-              <span class="ic"><img src="images/green-phone.png" alt="" style="width:100%;height:100%;object-fit:contain;display:block" /></span>
+              <span class="ic"><img src="images/green-phone.png" width="96" height="96" loading="lazy" decoding="async" alt="" class="ic-img-full" /></span>
               <div>
                 <strong>Phone</strong>
                 <span><a href="tel:+234701946326">0701 946 326</a></span>
               </div>
             </div>
             <div class="contact-item">
-              <span class="ic"><img src="images/green-whatsapp.png" alt="" style="width:100%;height:100%;object-fit:contain;display:block" /></span>
+              <span class="ic"><img src="images/green-whatsapp.png" width="96" height="96" loading="lazy" decoding="async" alt="" class="ic-img-full" /></span>
               <div>
                 <strong>WhatsApp</strong>
                 <a href="https://wa.me/2348112723853" target="_blank" rel="noopener">0811 272 3853</a>
               </div>
             </div>
             <div class="contact-item">
-              <span class="ic"><img src="images/blue-envelope.png" alt="" style="width:100%;height:100%;object-fit:contain;display:block" /></span>
+              <span class="ic"><img src="images/blue-envelope.png" width="96" height="96" loading="lazy" decoding="async" alt="" class="ic-img-full" /></span>
               <div>
                 <strong>Email</strong>
                 <a href="mailto:Abomultienterprise&#64;gmail.com">Abomultienterprise&#64;gmail.com</a>
               </div>
             </div>
             <div class="contact-item">
-              <span class="ic"><img src="images/instagram-logo.png" alt="" style="width:100%;height:100%;object-fit:contain;display:block" /></span>
+              <span class="ic"><img src="images/instagram-logo.png" width="96" height="96" loading="lazy" decoding="async" alt="" class="ic-img-full" /></span>
               <div>
                 <strong>Instagram</strong>
                 <a href="https://www.instagram.com/abomultipower/" target="_blank" rel="noopener">@abomultipower</a>
               </div>
             </div>
             <div class="contact-item">
-              <span class="ic"><img src="images/kingschat-icon.png" alt="" style="width:100%;height:100%;object-fit:contain;display:block" /></span>
+              <span class="ic"><img src="images/kingschat-icon.png" width="462" height="437" loading="lazy" decoding="async" alt="" class="ic-img-full" /></span>
               <div>
                 <strong>KingsChat</strong>
                 <span>@abomultipower</span>
@@ -437,6 +410,6 @@
   </a>
 
   <script src="js/main.js?v=2"></script>
-  <script src="js/chat.js?v=2"></script>
+  <script src="js/chat.js?v=3"></script>
 </body>
 </html>

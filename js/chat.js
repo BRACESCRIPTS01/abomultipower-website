@@ -12,69 +12,21 @@
   var HUMAN_WA = "https://wa.me/2348112723853?text=" + encodeURIComponent("Hello, I was chatting with ABO Assistant on your website and I need help.");
   var PHONE_DISPLAY = "0811 272 3853";
 
-  /* ---------- 1. Inject styles ---------- */
-  var css = [
-    ".amp-fab{position:fixed;right:22px;bottom:92px;z-index:95;width:60px;height:60px;border-radius:50%;border:none;cursor:pointer;background:linear-gradient(135deg,#1B9BE8,#0B2545);box-shadow:0 10px 28px rgba(12,124,219,.45),0 4px 10px rgba(11,37,69,.3);display:grid;place-items:center;transition:transform .22s cubic-bezier(.34,1.56,.64,1),box-shadow .22s ease;outline:3px solid rgba(255,194,32,.35)}",
-    ".amp-fab:hover{transform:scale(1.09) translateY(-2px);box-shadow:0 16px 36px rgba(12,124,219,.55)}",
-    ".amp-fab:active{transform:scale(.97)}",
-    ".amp-fab img{width:40px;height:40px;border-radius:50%;object-fit:cover;border:2px solid #FFC220}",
-    ".amp-fab .amp-fab-x{display:none;color:#fff;font-size:26px;font-weight:700;line-height:1}",
-    ".amp-fab.open img{display:none}.amp-fab.open .amp-fab-x{display:block}",
-    ".amp-panel{position:fixed;right:22px;bottom:168px;z-index:96;width:380px;max-width:calc(100vw - 32px);height:570px;max-height:calc(100vh - 210px);background:#fff;border-radius:20px;box-shadow:0 36px 80px rgba(11,37,69,.42),0 8px 24px rgba(11,37,69,.18);display:flex;flex-direction:column;overflow:hidden;opacity:0;transform:translateY(22px) scale(.95);pointer-events:none;transition:opacity .28s ease,transform .32s cubic-bezier(.22,1,.36,1);font-family:inherit}",
-    ".amp-panel.open{opacity:1;transform:none;pointer-events:auto}",
-    ".amp-hd{background:linear-gradient(125deg,#0B2545 0%,#123A6B 60%,#164B8A 100%);color:#fff;padding:17px;display:flex;align-items:center;gap:12px;position:relative}",
-    ".amp-hd::after{content:'';position:absolute;left:0;right:0;bottom:0;height:2px;background:linear-gradient(90deg,#FFC220,#0C7CDB)}",
-    ".amp-hd img{width:44px;height:44px;border-radius:50%;object-fit:cover;border:2px solid #FFC220;box-shadow:0 4px 12px rgba(0,0,0,.3)}",
-    ".amp-hd b{display:block;font-size:15.5px;letter-spacing:.3px}",
-    ".amp-hd span{display:flex;align-items:center;gap:6px;font-size:12px;color:#9FE870}",
-    ".amp-hd span::before{content:'';width:8px;height:8px;border-radius:50%;background:#4ADE80;display:inline-block;animation:ampPulse 1.6s infinite}",
-    "@keyframes ampPulse{0%,100%{box-shadow:0 0 0 0 rgba(74,222,128,.6)}70%{box-shadow:0 0 0 6px rgba(74,222,128,0)}}",
-    ".amp-hd .amp-close{margin-left:auto;background:none;border:none;color:#B9CBE3;font-size:26px;cursor:pointer;line-height:1;padding:4px;transition:color .15s,transform .15s}",
-    ".amp-hd .amp-close:hover{color:#fff;transform:rotate(90deg)}",
-    ".amp-msgs{flex:1;overflow-y:auto;padding:18px 15px;background:linear-gradient(180deg,#F7FAFD,#F2F6FB);display:flex;flex-direction:column;gap:10px;scrollbar-width:thin;scrollbar-color:#C7D5E5 transparent}",
-    ".amp-msgs::-webkit-scrollbar{width:6px}.amp-msgs::-webkit-scrollbar-thumb{background:#C7D5E5;border-radius:8px}",
-    ".amp-msg{max-width:84%;padding:11px 14px;border-radius:16px;font-size:14px;line-height:1.55;white-space:pre-line;animation:ampIn .28s cubic-bezier(.22,1,.36,1)}",
-    "@keyframes ampIn{from{opacity:0;transform:translateY(10px) scale(.97)}to{opacity:1;transform:none}}",
-    ".amp-msg.bot{background:#fff;color:#12263F;box-shadow:0 2px 8px rgba(11,37,69,.08);border-bottom-left-radius:5px;align-self:flex-start}",
-    ".amp-msg.user{background:linear-gradient(135deg,#0C7CDB,#0A62B4);color:#fff;box-shadow:0 4px 12px rgba(12,124,219,.3);border-bottom-right-radius:5px;align-self:flex-end}",
-    ".amp-msg a{color:#0C7CDB;font-weight:700}",
-    ".amp-msg.user a{color:#FFC220}",
-    ".amp-typing{display:flex;gap:5px;align-items:center;background:#fff;box-shadow:0 2px 8px rgba(11,37,69,.08);padding:13px 16px;border-radius:16px;border-bottom-left-radius:5px;align-self:flex-start;width:fit-content}",
-    ".amp-typing i{width:7px;height:7px;border-radius:50%;background:#8496AC;animation:ampB 1.2s infinite}",
-    ".amp-typing i:nth-child(2){animation-delay:.2s}.amp-typing i:nth-child(3){animation-delay:.4s}",
-    "@keyframes ampB{0%,60%,100%{opacity:.3;transform:translateY(0)}30%{opacity:1;transform:translateY(-4px)}}",
-    ".amp-chips{display:flex;flex-wrap:wrap;gap:7px;padding:11px 14px;background:#F7FAFD;border-top:1px solid #E9EFF7}",
-    ".amp-chips:empty{display:none}",
-    ".amp-chip{background:#fff;border:1px solid #BBD9F2;color:#0C7CDB;font-size:12.5px;font-weight:700;padding:7px 14px;border-radius:100px;cursor:pointer;font-family:inherit;transition:all .16s ease;box-shadow:0 1px 3px rgba(11,37,69,.06)}",
-    ".amp-chip:hover{background:linear-gradient(135deg,#0C7CDB,#0A62B4);border-color:#0C7CDB;color:#fff;transform:translateY(-1px);box-shadow:0 4px 10px rgba(12,124,219,.3)}",
-    ".amp-form{display:flex;gap:9px;padding:12px 14px;background:#fff;border-top:1px solid #E9EFF7}",
-    ".amp-form input{flex:1;border:1px solid #E1E9F2;background:#F7FAFD;border-radius:100px;padding:12px 17px;font-size:14px;font-family:inherit;outline:none;transition:border .15s,box-shadow .15s,background .15s}",
-    ".amp-form input:focus{border-color:#0C7CDB;background:#fff;box-shadow:0 0 0 4px rgba(12,124,219,.14)}",
-    ".amp-form button{width:44px;height:44px;border-radius:50%;border:none;background:linear-gradient(135deg,#FFC220,#F2A900);cursor:pointer;display:grid;place-items:center;flex:none;transition:transform .15s,box-shadow .15s;box-shadow:0 4px 12px rgba(242,169,0,.4)}",
-    ".amp-form button:hover{transform:scale(1.06)}.amp-form button:active{transform:scale(.95)}",
-    ".amp-form button svg{width:20px;height:20px;color:#0B2545}",
-    "@media(max-width:480px){.amp-panel{right:12px;left:12px;width:auto;bottom:160px;height:72vh;border-radius:18px}.amp-fab{right:16px}}"
-  ,
-    ".amp-fab-label{position:fixed;right:92px;bottom:106px;z-index:95;background:#fff;color:#0B2545;font-size:13px;font-weight:800;padding:9px 15px;border-radius:100px;box-shadow:0 8px 24px rgba(11,37,69,.28);cursor:pointer;border:1.5px solid #FFC220;transition:opacity .25s ease,transform .25s ease;letter-spacing:.2px;white-space:nowrap;font-family:inherit}",
-    ".amp-fab-label::after{content:'';position:absolute;right:-6px;bottom:50%;transform:translateY(50%) rotate(45deg);width:11px;height:11px;background:#fff;border-right:1.5px solid #FFC220;border-bottom:1.5px solid #FFC220;border-radius:2px}",
-    ".amp-fab-label.hide{opacity:0;transform:translateX(10px);pointer-events:none}",
-    ".amp-hello{position:fixed;right:22px;bottom:164px;z-index:94;max-width:255px;background:#fff;color:#12263F;text-align:left;font-size:13.5px;line-height:1.45;font-weight:600;padding:13px 34px 13px 16px;border-radius:16px;border-bottom-right-radius:4px;box-shadow:0 16px 40px rgba(11,37,69,.3);cursor:pointer;border:none;font-family:inherit;opacity:0;transform:translateY(10px) scale(.96);pointer-events:none;transition:all .3s cubic-bezier(.22,1,.36,1)}",
-    ".amp-hello.show{opacity:1;transform:none;pointer-events:auto}",
-    ".amp-hello .amp-hello-x{position:absolute;top:7px;right:10px;font-size:16px;color:#8496AC;line-height:1}",
-    "@media(max-width:480px){.amp-fab-label{right:86px;bottom:102px;font-size:12px;padding:8px 12px}.amp-hello{right:12px;bottom:158px;max-width:225px}}"].join("");
-  var style = document.createElement("style");
-  style.textContent = css;
-  document.head.appendChild(style);
+  /* ---------- 1. Styles moved to css/chat.css (CSP: style-src 'self') ---------- */
 
   /* ---------- 2. Build widget ---------- */
   var fab = document.createElement("button");
+  fab.type = "button";
   fab.className = "amp-fab";
   fab.setAttribute("aria-label", "Chat with us");
+  fab.setAttribute("aria-expanded", "false");
   fab.innerHTML = '<img src="images/logo-owner.jpg" alt="" /><span class="amp-fab-x">×</span>';
   document.body.appendChild(fab);
 
   var panel = document.createElement("div");
   panel.className = "amp-panel";
+  panel.setAttribute("role", "dialog");
+  panel.setAttribute("aria-label", "ABO Assistant");
   panel.innerHTML =
     '<div class="amp-hd">' +
       '<img src="images/logo-owner.jpg" alt="ABO Multi Power" />' +
@@ -110,11 +62,14 @@
   function toggle(open) {
     panel.classList.toggle("open", open);
     fab.classList.toggle("open", open);
+    fab.setAttribute("aria-expanded", open ? "true" : "false");
     if (open) { fabLabel.classList.add("hide"); hello.classList.remove("show"); helloSeen = true; }
     else { fabLabel.classList.remove("hide"); }
     if (open && !started) {
       started = true;
       botSay(GREETING, GREET_CHIPS);
+      input.focus();
+    } else if (open) {
       input.focus();
     }
   }
@@ -128,7 +83,13 @@
     if (!helloSeen && !panel.classList.contains("open")) hello.classList.add("show");
   }, 2500);
   setTimeout(function () { hello.classList.remove("show"); }, 11000);
-  panel.querySelector(".amp-close").addEventListener("click", function () { toggle(false); });
+  panel.querySelector(".amp-close").addEventListener("click", function () { toggle(false); fab.focus(); });
+  document.addEventListener("keydown", function (e) {
+    if (e.key === "Escape" && panel.classList.contains("open")) {
+      toggle(false);
+      fab.focus();
+    }
+  });
 
   function addMsg(text, who) {
     var d = document.createElement("div");

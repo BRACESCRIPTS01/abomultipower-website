@@ -1,0 +1,9 @@
+# Secrets — never commit
+.env
+.env.*
+*.env
+
+# OS / editor noise
+.DS_Store
+Thumbs.db
+*.swp

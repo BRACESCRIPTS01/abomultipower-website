@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Admin · ABO Multi Power Technologies</title>
+  <meta name="robots" content="noindex, nofollow" />
+  <link rel="preload" href="fonts/plus-jakarta-sans-var.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="stylesheet" href="css/fonts.css" />
+  <link rel="icon" href="images/favicon.ico" />
+  <link rel="stylesheet" href="css/admin.css?v=5" />
+</head>
+<body class="admin">
+
+  <!-- ========== LOGIN ========== -->
+  <div class="login-wrap" id="loginView">
+    <div class="login-hero">
+      <div class="brand-line">
+        <img src="images/logo-owner.jpg" width="1257" height="1280" alt="ABO Multi Power logo" />
+        <b>ABO <span class="accent">MULTI POWER</span><br />TECHNOLOGIES</b>
+      </div>
+      <h1>Power, managed<br />with precision.</h1>
+      <p class="lead">The internal control room for ABO Multi Power Technologies — customers, maintenance schedules, complaints and field tasks, all in one place.</p>
+      <div class="hero-chips">
+        <span class="gold">RN 7003797</span>
+        <span>Customers &amp; maintenance</span>
+        <span>Field task dispatch</span>
+        <span>Role-based access</span>
+        <span>2FA secured</span>
+      </div>
+    </div>
+    <div class="login-panel">
+      <form class="login-card" id="loginForm">
+      <h2>Staff sign in</h2>
+      <p class="sub">Enter your credentials to continue</p>
+
+      <div class="field">
+        <label for="loginEmail">Email</label>
+        <input type="email" id="loginEmail" placeholder="you@company.com" autocomplete="username" required />
+      </div>
+      <div class="field">
+        <label for="loginPassword">Password</label>
+        <input type="password" id="loginPassword" placeholder="••••••••" autocomplete="current-password" required />
+      </div>
+      <div class="field" id="mfaField" hidden>
+        <label for="loginMfa">Two-factor code</label>
+        <input type="text" id="loginMfa" inputmode="numeric" maxlength="6" placeholder="6-digit code" autocomplete="one-time-code" />
+      </div>
+      <button class="btn btn-primary" id="loginSubmit" type="submit">Sign in</button>
+      <div class="login-error" id="loginError"></div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ========== APP ========== -->
+  <div class="app" id="appView" hidden>
+    <aside class="sidebar">
+      <div class="brand">
+        <img src="images/logo-owner.jpg" width="1257" height="1280" alt="" />
+        <div><b>ABO MULTI POWER</b><br /><span>Admin</span></div>
+      </div>
+      <a class="nav-link" id="navDashboard" data-tab="dashboard"><span class="ico">📊</span> Dashboard</a>
+      <a class="nav-link" id="navCustomers" data-tab="customers"><span class="ico">👥</span> Customers</a>
+      <a class="nav-link" id="navMessages" data-tab="messages"><span class="ico">✉️</span> Messages</a>
+      <a class="nav-link" id="navTasks" data-tab="tasks"><span class="ico">🗂️</span> Tasks</a>
+      <a class="nav-link" id="navMytasks" data-tab="mytasks"><span class="ico">✅</span> My Tasks</a>
+      <a class="nav-link" id="navProfile" data-tab="profile"><span class="ico">🙋</span> Profile</a>
+      <a class="nav-link" id="navStaff" data-tab="staff"><span class="ico">🛡️</span> Staff</a>
+      <div class="spacer"></div>
+      <div id="demoSwitch" class="demo-switch" hidden></div>
+      <div class="user-card">
+        <b id="meName">—</b>
+        <span id="meRole">—</span>
+        <button class="btn btn-ghost btn-logout" id="logoutBtn">Log out</button>
+      </div>
+    </aside>
+
+    <main class="main">
+      <!-- ===== Dashboard ===== -->
+      <section class="tab" id="tab-dashboard">
+        <div class="topbar">
+          <div>
+            <h2>Dashboard</h2>
+            <p class="muted topbar-sub">Live overview — customers, maintenance &amp; messages</p>
+          </div>
+        </div>
+        <div class="stat-grid">
+          <div class="stat"><div class="num" id="statCustomers">0</div><div class="lbl">Customers</div></div>
+          <div class="stat"><div class="num" id="statMaint">0</div><div class="lbl">Maintenance due (30d)</div></div>
+          <div class="stat"><div class="num" id="statComplaints">0</div><div class="lbl">Open complaints</div><span class="badge badge-red">!</span></div>
+          <div class="stat"><div class="num" id="statMsgs">0</div><div class="lbl">New messages</div></div>
+        </div>
+        <div class="panel">
+          <h3>Recent messages</h3>
+          <ul class="recent-list" id="recentMsgs"><li class="muted">Loading…</li></ul>
+        </div>
+      </section>
+
+      <!-- ===== Customers ===== -->
+      <section class="tab" id="tab-customers" hidden>
+        <div class="topbar">
+          <h2>Customers</h2>
+          <div class="actions"><button class="btn btn-amber" id="addCustomerBtn">+ Add customer</button></div>
+        </div>
+        <div class="panel">
+          <table class="data">
+            <thead><tr>
+              <th>Name</th><th>Phone</th><th>System</th><th>Installed</th>
+              <th>Amount paid</th><th>Next maint.</th><th>Complaint</th><th></th>
+            </tr></thead>
+            <tbody id="customerRows"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- ===== Messages ===== -->
+      <section class="tab" id="tab-messages" hidden>
+        <div class="topbar"><h2>Messages</h2></div>
+        <div class="panel">
+          <table class="data">
+            <thead><tr>
+              <th>Name</th><th>Phone</th><th>Email</th><th>Service</th><th>Message</th><th>Received</th><th></th>
+            </tr></thead>
+            <tbody id="messageRows"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- ===== Tasks (Manager) ===== -->
+      <section class="tab" id="tab-tasks" hidden>
+        <div class="topbar">
+          <h2>Tasks</h2>
+          <div class="actions"><button class="btn btn-amber" id="addTaskBtn">+ New task</button></div>
+        </div>
+        <div class="panel">
+          <form id="taskForm" class="task-form">
+            <div class="field full"><label for="tAssign">Assign to *</label><select id="tAssign" required></select></div>
+            <div class="field full"><label for="tTitle">Title *</label><input id="tTitle" required placeholder="e.g. Call Mr Bello about inverter noise" /></div>
+            <div class="field full"><label for="tDesc">Description</label><textarea id="tDesc" rows="2"></textarea></div>
+            <div class="field"><label for="tStatus">Status</label>
+              <select id="tStatus"><option value="pending">Pending</option><option value="in_progress">In Progress</option><option value="done">Done</option></select>
+            </div>
+            <div class="field"><label for="tDue">Due date</label><input id="tDue" type="date" /></div>
+            <div class="field full field-right">
+              <button class="btn btn-primary btn-auto" type="submit">Create task</button>
+            </div>
+          </form>
+          <table class="data">
+            <thead><tr><th>Title</th><th>Assigned to</th><th>Status</th><th>Due</th><th></th></tr></thead>
+            <tbody id="taskRows"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- ===== My Tasks (Staff + Technician) ===== -->
+      <section class="tab" id="tab-mytasks" hidden>
+        <div class="topbar"><h2>My Tasks</h2></div>
+        <div class="panel">
+          <table class="data">
+            <thead><tr><th>Title</th><th>Description</th><th>Status</th><th>Due</th><th>Update</th></tr></thead>
+            <tbody id="myTaskRows"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- ===== Profile ===== -->
+      <section class="tab" id="tab-profile" hidden>
+        <div class="topbar"><h2>My Profile</h2></div>
+        <div class="panel profile-card">
+          <div class="profile-avatar" id="profAvatar">?</div>
+          <div>
+            <h3 id="profName">—</h3>
+            <span class="badge badge-amber" id="profRole">—</span>
+            <p class="muted prof-email" id="profEmail"></p>
+          </div>
+        </div>
+        <div class="panel mfa-card">
+          <div>
+            <h3>Two-factor authentication</h3>
+            <p class="muted" id="mfaStatus">Checking…</p>
+          </div>
+          <button class="btn btn-amber" id="mfaToggleBtn" hidden>Enable 2FA</button>
+          <button class="btn btn-danger" id="mfaDisableBtn" hidden>Disable 2FA</button>
+        </div>
+        <div class="panel">
+          <h3>My tasks</h3>
+          <table class="data">
+            <thead><tr><th>Title</th><th>Status</th><th>Due</th></tr></thead>
+            <tbody id="profTaskRows"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- ===== Staff (Manager only) ===== -->
+      <section class="tab" id="tab-staff" hidden>
+        <div class="topbar"><h2>Staff</h2></div>
+        <div class="panel" id="staffTab">
+          <form id="staffForm" class="staff-form">
+            <div class="field"><label for="sName">Full name</label><input id="sName" placeholder="Jane Doe" required /></div>
+            <div class="field"><label for="sEmail">Email</label><input id="sEmail" type="email" placeholder="jane@company.com" required /></div>
+            <div class="field"><label for="sPassword">Temp password (min 8)</label><input id="sPassword" type="text" placeholder="P@ssw0rd!" required /></div>
+            <div class="field"><label for="sRole">Role</label>
+              <select id="sRole"><option value="staff">Staff (CS)</option><option value="technician">Technician</option><option value="admin">Manager</option></select>
+            </div>
+            <button class="btn btn-amber" type="submit">Add staff</button>
+            <div class="field full staff-form-err"><span id="staffError" class="staff-error-text"></span></div>
+          </form>
+          <table class="data">
+            <thead><tr><th>Name</th><th>Email</th><th>Role</th><th>Change role</th><th>Added</th></tr></thead>
+            <tbody id="staffRows"></tbody>
+          </table>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- ========== Customer modal ========== -->
+  <div class="modal-mask" id="customerModal">
+    <div class="modal">
+      <div class="modal-head">
+        <h3 id="modalTitle">Add customer</h3>
+        <button class="modal-close" id="modalClose" type="button" aria-label="Close">✕</button>
+      </div>
+      <form id="customerForm">
+        <input type="hidden" id="cId" />
+        <div class="form-grid">
+          <div class="field full"><label for="cName">Customer name *</label><input id="cName" required /></div>
+          <div class="field"><label for="cPhone">Phone / WhatsApp</label><input id="cPhone" /></div>
+          <div class="field"><label for="cSystem">System installed</label><input id="cSystem" /></div>
+          <div class="field full"><label for="cAddress">Address</label><input id="cAddress" /></div>
+          <div class="field"><label for="cInstall">Install date</label><input id="cInstall" type="date" /></div>
+          <div class="field"><label for="cNext">Next maintenance date</label><input id="cNext" type="date" /></div>
+          <div class="field"><label for="cAmount">Amount paid (₦)</label><input id="cAmount" type="number" min="0" step="0.01" /></div>
+          <div class="field"><label for="cFee">Maintenance fee (₦)</label><input id="cFee" type="number" min="0" step="0.01" /></div>
+          <div class="field full"><label for="cComplaint">Complaint / notes</label><textarea id="cComplaint" rows="2"></textarea></div>
+          <div class="field"><label for="cStatus">Complaint status</label>
+            <select id="cStatus"><option value="open">Open</option><option value="sorted">Sorted</option></select>
+          </div>
+        </div>
+        <div class="modal-actions">
+          <button class="btn btn-ghost" type="button" id="cancelCustomer">Cancel</button>
+          <button class="btn btn-primary btn-auto" type="submit">Save customer</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ========== 2FA enroll modal ========== -->
+  <div class="modal-mask" id="mfaModal">
+    <div class="modal">
+      <div class="modal-head">
+        <h3>Enable two-factor authentication</h3>
+        <button class="modal-close" id="mfaModalClose" type="button" aria-label="Close">✕</button>
+      </div>
+      <div class="mfa-body">
+        <p>1. Scan this QR code with Google Authenticator, Authy or similar:</p>
+        <div id="mfaQr"></div>
+        <p class="muted">Can't scan? Enter this key manually: <code id="mfaSecret"></code></p>
+        <p>2. Enter the 6-digit code from the app:</p>
+        <input type="text" id="mfaCode" inputmode="numeric" maxlength="6" placeholder="123456" />
+        <div class="modal-actions">
+          <button class="btn btn-ghost" id="mfaCancel" type="button">Cancel</button>
+          <button class="btn btn-primary btn-auto" id="mfaVerify" type="button">Verify &amp; enable</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.121.0/dist/umd/supabase.js" integrity="sha384-8iyj9fdzaHyaEbnrpV+/XO7DfQDpyCLUCXjvf8ZUSCdo2V6Tl2aFEkgp+PKsaN+p" crossorigin="anonymous"></script>
+  <script src="js/config.js?v=1"></script>
+  <script src="js/admin.js?v=4"></script>
+</body>
+</html>
