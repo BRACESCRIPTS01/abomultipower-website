@@ -104,6 +104,7 @@
 
   // ---------- boot ----------
   if (!sb) {
+    el('loginView').hidden = false;
     el('loginError').textContent = 'Backend not configured — add your Supabase keys to js/config.js.';
     el('loginSubmit').disabled = true;
     return;
@@ -367,6 +368,11 @@
   }
 
   el('mfaToggleBtn').addEventListener('click', async () => {
+    // clean up any stale UNVERIFIED factor from a previous attempt
+    const { data: existing } = await sb.auth.mfa.listFactors();
+    for (const f of (existing.totp || [])) {
+      if (f.status !== 'verified') await sb.auth.mfa.unenroll({ factorId: f.id });
+    }
     const { data, error } = await sb.auth.mfa.enroll({ factorType: 'totp' });
     if (error) return toast(error.message, 'err');
     enrollId = data.id;
