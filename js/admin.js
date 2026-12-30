@@ -377,9 +377,23 @@
     if (error) return toast(error.message, 'err');
     enrollId = data.id;
     const qr = data.totp.qr_code || '';
-    el('mfaQr').innerHTML = qr.startsWith('data:')
-      ? '<img alt="2FA QR code" width="180" height="180" src="' + qr + '" />'
-      : qr;
+    let svgMarkup = '';
+    if (qr.includes('base64,')) {
+      try { svgMarkup = atob(qr.split('base64,')[1].trim()); } catch { svgMarkup = ''; }
+    } else if (qr.startsWith('data:image/svg')) {
+      const comma = qr.indexOf(',');
+      try { svgMarkup = comma >= 0 ? decodeURIComponent(qr.slice(comma + 1)) : ''; } catch { svgMarkup = ''; }
+    } else if (qr.includes('<svg')) {
+      svgMarkup = qr;
+    }
+    const secretLine = el('mfaSecret') && el('mfaSecret').parentElement;
+    if (svgMarkup.includes('<svg')) {
+      el('mfaQr').innerHTML = svgMarkup;
+      if (secretLine) secretLine.classList.remove('mfa-secret-prominent');
+    } else {
+      el('mfaQr').innerHTML = '';
+      if (secretLine) secretLine.classList.add('mfa-secret-prominent');
+    }
     el('mfaSecret').textContent = data.totp.secret || '';
     el('mfaCode').value = '';
     el('mfaModal').classList.add('show');

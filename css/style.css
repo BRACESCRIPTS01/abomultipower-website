@@ -734,6 +734,18 @@ button { font-family: inherit; cursor: pointer; border: none; background: none; 
   .cta-actions { width: 100%; }
   .cta-actions .btn { flex: 1; justify-content: center; }
 }
+@media (max-width: 480px) {
+  .cta-actions { flex-wrap: wrap; gap: 10px; }
+  .cta-actions .btn {
+    flex: 1 1 auto;
+    min-width: 0;
+    padding: 12px 18px;
+    font-size: 0.9rem;
+    white-space: normal;
+    text-align: center;
+    line-height: 1.25;
+  }
+}
 
 /* ---------- real colored image icons (footers + location cards) ---------- */
 .footer-contact .contact-item { margin-bottom: 16px; }

@@ -520,9 +520,13 @@ body.admin::after {
   background: #f4f8fd;
   border-radius: 16px;
   width: fit-content;
+  overflow: hidden;
   box-shadow: 0 0 0 1px var(--glass-line-strong), 0 0 34px rgba(255,194,32,0.12);
 }
+#mfaQr:empty { display: none; }
 #mfaQr img { display: block; border-radius: 10px; }
+#mfaQr svg { width: 200px; height: 200px; display: block; background: #fff; border-radius: 10px; }
+.mfa-body .mfa-secret-prominent { font-weight: 800; color: var(--ink); font-size: 0.96rem; }
 #mfaSecret {
   font-family: monospace;
   background: rgba(4,11,22,0.7);
