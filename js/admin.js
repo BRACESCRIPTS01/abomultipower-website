@@ -386,28 +386,13 @@
     const { data, error } = await sb.auth.mfa.enroll({ factorType: 'totp' });
     if (error) return toast(error.message, 'err');
     enrollId = data.id;
-    const qr = data.totp.qr_code || '';
-    let svgMarkup = '';
-    if (qr.includes('base64,')) {
-      try { svgMarkup = atob(qr.split('base64,')[1].trim()); } catch { svgMarkup = ''; }
-    } else if (qr.startsWith('data:image/svg')) {
-      const comma = qr.indexOf(',');
-      try { svgMarkup = comma >= 0 ? decodeURIComponent(qr.slice(comma + 1)) : ''; } catch { svgMarkup = ''; }
-    } else if (qr.includes('<svg')) {
-      svgMarkup = qr;
-    }
     const secretLine = el('mfaSecret') && el('mfaSecret').parentElement;
-    if (svgMarkup.includes('<svg')) {
-      if (!/<svg[^>]*viewBox/i.test(svgMarkup)) {
-        svgMarkup = svgMarkup.replace(/<svg([^>]*)>/i, function (m, attrs) {
-          var w = /width\s*=\s*"([\d.]+)/i.exec(attrs);
-          var h = /height\s*=\s*"([\d.]+)/i.exec(attrs);
-          if (!w || !h) return m;
-          var clean = attrs.replace(/\s+width\s*=\s*"[^"]*"/i, '').replace(/\s+height\s*=\s*"[^"]*"/i, '');
-          return '<svg' + clean + ' viewBox="0 0 ' + w[1] + ' ' + h[1] + '">';
-        });
-      }
-      el('mfaQr').innerHTML = svgMarkup;
+    const uri = data.totp && data.totp.uri;
+    if (uri && typeof qrcode === 'function') {
+      const qr = qrcode(0, 'M');
+      qr.addData(uri);
+      qr.make();
+      el('mfaQr').innerHTML = qr.createSvgTag({ cellSize: 4, margin: 4, scalable: true });
       if (secretLine) secretLine.classList.remove('mfa-secret-prominent');
     } else {
       el('mfaQr').innerHTML = '';

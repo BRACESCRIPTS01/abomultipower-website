@@ -155,6 +155,9 @@ Run these **before** giving the client the keys / URL:
   manager's MFA factor (or keep a copy of the secret when enrolling), then
   re-enroll.
 - Technicians/staff are not required to use 2FA (only admin actions are gated).
+- Known issue: Supabase's built-in QR SVG is broken (no viewBox, bloated
+  SVGo output). We render the QR client-side from totp.uri with a vendored
+  qrcode-generator@2.0.4 (MIT) — the secret never leaves the browser.
 
 ## Backups & restore (free tier = no automatic backups — plan for it)
 - **Weekly export (2 min):** Supabase → **Table Editor** → each table
