@@ -129,6 +129,8 @@ create policy messages_select_auth on public.messages for select using (public.c
 drop policy if exists messages_update_auth on public.messages;
 create policy messages_update_auth on public.messages
   for update using (public.can_view_crm()) with check (public.can_view_crm());
+drop policy if exists messages_delete_auth on public.messages;
+create policy messages_delete_auth on public.messages for delete using (public.can_view_crm());
 
 -- tasks: admin manages all (requires MFA session); assignee updates own status
 drop policy if exists tasks_select on public.tasks;
@@ -149,7 +151,7 @@ revoke all on all tables in schema public from anon, authenticated;
 
 grant select, insert, update, delete on public.staff     to authenticated;  -- policies scope rows
 grant select, insert, update, delete on public.customers to authenticated;
-grant select, update                 on public.messages  to authenticated;
+grant select, update, delete on public.messages to authenticated;
 grant select, insert, update, delete on public.tasks     to authenticated;
 
 -- ============================================================

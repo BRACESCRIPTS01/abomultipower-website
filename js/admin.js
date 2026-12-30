@@ -269,6 +269,7 @@
         '<td class="row-actions">' +
           (m.phone ? '<a class="btn btn-wa" href="' + waLink(m.phone) + '" target="_blank" rel="noopener">💬 Reply</a>' : '') +
           '<button class="btn btn-ghost" data-read="' + m.id + '">' + (m.status === 'new' ? 'Mark read' : 'Mark new') + '</button>' +
+          '<button class="btn btn-danger" data-delmsg="' + m.id + '">Delete</button>' +
         '</td></tr>'
     ).join('') || '<tr><td colspan="7" class="muted">No messages yet.</td></tr>';
     el('messageRows').querySelectorAll('[data-read]').forEach((b) =>
@@ -276,6 +277,15 @@
         const row = (await sb.from('messages').select('*').eq('id', b.dataset.read).single()).data;
         const next = row && row.status === 'new' ? 'read' : 'new';
         await sb.from('messages').update({ status: next }).eq('id', b.dataset.read);
+        loadMessages();
+      })
+    );
+    el('messageRows').querySelectorAll('[data-delmsg]').forEach((b) =>
+      b.addEventListener('click', async () => {
+        if (!confirm('Delete this message?')) return;
+        const { error } = await sb.from('messages').delete().eq('id', b.dataset.delmsg);
+        if (error) return toast(error.message, 'err');
+        toast('Deleted.', 'ok');
         loadMessages();
       })
     );
@@ -388,6 +398,15 @@
     }
     const secretLine = el('mfaSecret') && el('mfaSecret').parentElement;
     if (svgMarkup.includes('<svg')) {
+      if (!/<svg[^>]*viewBox/i.test(svgMarkup)) {
+        svgMarkup = svgMarkup.replace(/<svg([^>]*)>/i, function (m, attrs) {
+          var w = /width\s*=\s*"([\d.]+)/i.exec(attrs);
+          var h = /height\s*=\s*"([\d.]+)/i.exec(attrs);
+          if (!w || !h) return m;
+          var clean = attrs.replace(/\s+width\s*=\s*"[^"]*"/i, '').replace(/\s+height\s*=\s*"[^"]*"/i, '');
+          return '<svg' + clean + ' viewBox="0 0 ' + w[1] + ' ' + h[1] + '">';
+        });
+      }
       el('mfaQr').innerHTML = svgMarkup;
       if (secretLine) secretLine.classList.remove('mfa-secret-prominent');
     } else {
