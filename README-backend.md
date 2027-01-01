@@ -179,6 +179,7 @@ Staff tab (create new account → remove old).
 ---
 
 ## Notes
+- Live domain: https://abomultipower.com (bought 2026-12-31 at Cloudflare Registrar under client's email; DNS = 2 grey-cloud CNAMEs → Netlify; netlify.app 301-redirects to it).
 - The contact form **still opens WhatsApp** (instant ping) **and** posts the
   lead to `save-message.js` (validated + stored). To disable the WhatsApp
   step later, remove the `window.open(...)` line in `js/contact.js`.

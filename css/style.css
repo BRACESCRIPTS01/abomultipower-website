@@ -854,4 +854,4 @@ body { animation: pageFade .5s ease both; }
 .btn:focus-visible,
 .whatsapp-float:focus-visible { border-radius: 100px; }
 .hamburger:focus-visible { border-radius: 10px; }
-.hero p.lead-intro { opacity: .85; font-size: .92rem; margin-bottom: 4px; }
+.hero p.lead-intro { opacity: .85; font-size: .92rem; line-height: 1.65; margin-top: 24px; margin-bottom: 24px; }

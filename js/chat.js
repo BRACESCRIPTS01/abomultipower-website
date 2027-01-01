@@ -158,7 +158,7 @@
 
   var WA_CHIPS = [
     { label: "💬 WhatsApp us now", action: "url", url: HUMAN_WA },
-    { label: "📞 Call us", action: "url", url: "tel:+234701946326" },
+    { label: "📞 Call us", action: "url", url: "tel:+2347019446326" },
     { label: "See services", reply: "services" }
   ];
 
@@ -200,7 +200,7 @@
     },
     {
       keys: ["phone", "number", "call", "contact", "tel", "whatsapp", "email", "mail", "reach"],
-      reply: "📞 Call: 0701 946 326\n💬 WhatsApp: 0811 272 3853\n📧 Abomultienterprise&#64;gmail.com",
+      reply: "📞 Call: 0701 944 6326\n💬 WhatsApp: 0811 272 3853\n📧 Abomultienterprise&#64;gmail.com",
       chips: WA_CHIPS
     },
     {
